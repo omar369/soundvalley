@@ -5,6 +5,21 @@
 	// Estado para controlar el menú lateral en móvil
 	let isMenuOpen = $state(false);
 
+	// Estado para esconder nav en scroll hacia abajo
+	let y = $state(0);
+	let lastY = 0;
+	let isHidden = $state(false);
+
+	// Efecto para calcular dirección del scroll
+	$effect(() => {
+		if (y > lastY && y > 60) {
+			isHidden = true; // bajando -> ocultar
+		} else if (y < lastY) {
+			isHidden = false; // subiendo -> mostrar
+		}
+		lastY = y;
+	});
+
 	function toggleMenu() {
 		isMenuOpen = !isMenuOpen;
 	}
@@ -13,13 +28,17 @@
 	const navLinks = [
 		{ name: 'Inicio', href: '/' },
 		{ name: 'Productos', href: '/productos' },
-		{ name: 'Categorías', href: '/categorias' },
-		{ name: 'Ofertas', href: '/ofertas' }
+		{ name: 'Instalaciones', href: '/instalaciones' },
+		{ name: 'Servicios', href: '/servicios' },
+		{ name: 'Ofertas', href: '/ofertas' },
+		{ name: 'Sobre Nosotros', href: '/sobre-nosotros' }
 	];
 </script>
 
+<svelte:window bind:scrollY={y} />
+
 <nav
-	class="fixed left-0 top-0 z-40 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md transition-all dark:border-slate-800 dark:bg-slate-950/80"
+	class="fixed left-0 top-0 z-40 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md transition-transform duration-300 ease-in-out dark:border-slate-800 dark:bg-slate-950/80 {isHidden ? '-translate-y-full' : 'translate-y-0'}"
 >
 	<div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 		<!-- Móvil: Botón de Hamburguesa -->

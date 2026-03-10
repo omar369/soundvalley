@@ -31,6 +31,7 @@
 		"@tailwindcss/typography": "^0.5.19",
 		"@tailwindcss/vite": "^4.1.18",
 		"@types/node": "^22",
+		"@types/three": "^0.183.1",
 		"better-auth": "~1.4.21",
 		"clsx": "^2.1.1",
 		"drizzle-kit": "^0.31.8",
@@ -54,6 +55,7 @@
 	},
 	"dependencies": {
 		"bits-ui": "^2.16.3",
-		"lucide-svelte": "^0.577.0"
+		"lucide-svelte": "^0.577.0",
+		"three": "^0.183.2"
 	}
 }
