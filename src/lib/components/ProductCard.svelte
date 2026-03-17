@@ -1,19 +1,20 @@
 <script lang="ts">
 	import { ShoppingCart } from 'lucide-svelte';
+	import { CldImage } from 'svelte-cloudinary';
 
 	let {
 		id,
 		name = 'Producto sin nombre',
 		price = 0,
-		image = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=400&auto=format&fit=crop',
-		category = 'Categoría',
+		image = '',
+		category = 'Sin marca',
 		isNew = false
 	} = $props<{
 		id: string | number;
 		name: string;
 		price: number;
-		image: string;
-		category: string;
+		image?: string;
+		category?: string;
 		isNew?: boolean;
 	}>();
 
@@ -27,6 +28,7 @@
 </script>
 
 <div
+	data-product-id={id}
 	class="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-950"
 >
 	<!-- Imagen del Producto -->
@@ -38,19 +40,37 @@
 				Nuevo
 			</span>
 		{/if}
-		<img
-			src={image}
-			alt={name}
-			class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-			loading="lazy"
-		/>
+		{#if !image}
+			<!-- Placeholder cuando no hay imagen -->
+			<div class="flex h-full w-full items-center justify-center bg-slate-100 dark:bg-slate-900">
+				<span class="text-4xl opacity-20">🎵</span>
+			</div>
+		{:else if image.startsWith('http')}
+			<img
+				src={image}
+				alt={name}
+				class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+				loading="lazy"
+			/>
+		{:else}
+			<div class="h-full w-full [&>figure]:h-full [&>figure>img]:h-full [&>figure>img]:w-full [&>figure>img]:object-cover [&>figure>img]:transition-transform [&>figure>img]:duration-300 group-hover:[&>figure>img]:scale-105">
+				<CldImage
+					src={image}
+					alt={name}
+					width={500}
+					height={500}
+					crop="fill"
+					sizes="(max-width: 768px) 100vw, 50vw"
+				/>
+			</div>
+		{/if}
 	</div>
 
 	<!-- Contenido (Detalles) -->
 	<div class="flex flex-1 flex-col justify-between p-4">
 		<div>
 			<p class="text-xs font-medium text-slate-500 dark:text-slate-400">{category}</p>
-			<h3 class="mt-1 line-clamp-2 text-sm font-semibold text-slate-900 dark:text-slate-100 sm:text-base">
+			<h3 class="mt-1 line-clamp-2 text-xs font-semibold text-slate-900 dark:text-slate-100 sm:text-sm">
 				{name}
 			</h3>
 		</div>

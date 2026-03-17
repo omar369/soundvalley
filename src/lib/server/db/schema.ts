@@ -17,24 +17,27 @@ export const categories = pgTable('categories', {
 export const products = pgTable('products', {
 	id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
 	name: text('name').notNull(),
-	model: text('model'), // Agregado: Modelo del producto específico (ej. "SM7B", "Stratocaster Player")
+	code: text('code').unique(),              // SKU / código interno (ej. IVBEACL100)
+	label: text('label'),                     // Nombre corto de marca (ej. BEA, BLS, CAS)
+	brand: text('brand'),                     // Nombre completo de marca (ej. Benjamin Adams)
+	model: text('model'),                     // Modelo específico (ej. CL100, SM7B)
+	slug: text('slug').unique(),              // URL amigable, generado automáticamente
 	description: text('description'),
-	
+
 	// Precios manejados como decimal exacto para evitar errores de coma flotante
 	price: numeric('price', { precision: 10, scale: 2 }).notNull(),
-	discount: numeric('discount', { precision: 5, scale: 2 }).default('0'), // Porcentaje o monto de descuento
-	
+	discount: numeric('discount', { precision: 5, scale: 2 }).default('0'),
+
 	stock: integer('stock').notNull().default(0),
-	
-	// Arrays de texto natively soportados por Postgres para variantes e imágenes
-	color: text('color').array(), // ej. ['Negro', 'Rojo']
-	images: text('images').array().notNull().default([]),
-	
-	// Medidas flexibles como JSONB: { length: 10, width: 20, height: 5, weight: 1.5 }
+
+	color: text('color').array(),             // ej. ['Negro', 'Rojo']
+	images: text('images').array().notNull().default([]), // URLs de imágenes del producto
+
+	// Medidas flexibles como JSONB: { length, width, height, weight }
 	dimensions: jsonb('dimensions'),
-	
+
 	categoryId: integer('category_id').references(() => categories.id),
-	
+
 	createdAt: timestamp('created_at').defaultNow().notNull(),
 	updatedAt: timestamp('updated_at').defaultNow().notNull()
 });
